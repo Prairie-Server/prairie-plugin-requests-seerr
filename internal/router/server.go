@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 
-	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
-	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/httpclient"
+	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/httpclient"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/Silo-Community/silo-plugins-requests-seerr/internal/seerr"
+	"github.com/prairie-server/prairie-plugin-requests-seerr/internal/seerr"
 )
 
 // Server implements the request_router.v1 RPCs. It is stateless.
@@ -27,7 +27,7 @@ type Server struct {
 // New returns a ready-to-serve request router.
 func New() *Server { return &Server{} }
 
-// mediaTypeAndID translates the Silo descriptor into Seerr's mediaType + TMDB
+// mediaTypeAndID translates the Prairie descriptor into Seerr's mediaType + TMDB
 // id. Seerr uses "tv" for series and identifies media by TMDB id only.
 func mediaTypeAndID(d *pluginv1.RequestDescriptor) (mediaType string, tmdbID int, err error) {
 	mediaType = "movie"

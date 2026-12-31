@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/httpclient"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/httpclient"
 )
 
 // FindUserByEmail scans Seerr's user list for a case-insensitive email match.

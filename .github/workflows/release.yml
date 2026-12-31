@@ -3,7 +3,7 @@ name: Release
 # A release is a merged pull request that sets manifest.json "version", then a
 # maintainer pushes the matching v<version> tag on main. The shared workflow
 # refuses tags that are not v<semver>, not on main, or that disagree with
-# manifest.json. See CONTRIBUTING.md#release.
+# manifest.json.
 on:
   push:
     tags:
@@ -17,10 +17,8 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    # Always @main, never a SHA: verifiers pin the signer identity to
+    # Always @main, never a SHA: Prairie servers accept only signatures made by
     # plugin-release.yml@refs/heads/main.
-    uses: Silo-Server/.github/.github/workflows/plugin-release.yml@main
-    with:
-      catalog_repository: Silo-Community/silo-plugins
+    uses: Prairie-Server/.github/.github/workflows/plugin-release.yml@main
     secrets:
-      dispatch_token: ${{ secrets.SILO_PLUGINS_DISPATCH_TOKEN }}
+      dispatch_token: ${{ secrets.PRAIRIE_PLUGINS_DISPATCH_TOKEN }}

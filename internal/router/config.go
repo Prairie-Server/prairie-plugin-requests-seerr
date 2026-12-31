@@ -6,14 +6,14 @@ import (
 	"strconv"
 	"strings"
 
-	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
+	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 
-	"github.com/Silo-Community/silo-plugins-requests-seerr/internal/seerr"
+	"github.com/prairie-server/prairie-plugin-requests-seerr/internal/seerr"
 )
 
 // Server-selection config keys. Each names the Seerr Radarr/Sonarr server one
 // (media type, quality tier) goes to; unset or empty leaves Seerr's default
-// server for that tier. A Silo route can override any of them per tier.
+// server for that tier. A Prairie route can override any of them per tier.
 const (
 	keyRadarrServer   = "radarr_server_id"
 	keyRadarr4KServer = "radarr_4k_server_id"
@@ -23,7 +23,7 @@ const (
 
 // serverDefault is the select value for "Seerr default": send no serverId and
 // let Seerr use its default server for the tier. It is not empty because
-// Silo's route editor cannot show a select option whose value is empty.
+// Prairie's route editor cannot show a select option whose value is empty.
 const serverDefault = "default"
 
 // serverField describes one server-selection key: which Seerr service kind it

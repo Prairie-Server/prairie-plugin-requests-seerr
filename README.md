@@ -1,6 +1,6 @@
-# Silo Requests: Seerr
+# Prairie Requests: Seerr
 
-A Silo `request_router.v1` plugin that fulfills content requests by submitting
+A Prairie `request_router.v1` plugin that fulfills content requests by submitting
 them to a [Seerr](https://github.com/seerr-team/seerr) (Overseerr/Jellyseerr-
 compatible) instance. Seerr manages its own Sonarr/Radarr; this plugin is a thin
 adapter.
@@ -17,9 +17,9 @@ plugin setting:
 ## API key requirement
 
 The API key (Settings → General in Seerr) **must belong to a Seerr admin /
-auto-approve user**. Silo is the sole approval authority; requests created via
+auto-approve user**. Prairie is the sole approval authority; requests created via
 the API auto-approve and hand off to Seerr's Sonarr/Radarr immediately. A
-non-admin key would leave requests pending in Seerr (visible as `queued` in Silo
+non-admin key would leave requests pending in Seerr (visible as `queued` in Prairie
 that never advances). `TestConnection` (`GET /api/v1/auth/me`) surfaces an
 invalid key.
 
@@ -30,7 +30,7 @@ invalid key.
 - `series` → Seerr `mediaType: "tv"` with `seasons: "all"`; movies use
   `mediaType: "movie"`. Media is identified by **TMDB id**.
 - A duplicate (HTTP 409) is treated as already-queued; the plugin recovers the
-  existing Seerr request id so Silo can track it.
+  existing Seerr request id so Prairie can track it.
 - Each target follows its own tier of the Seerr media: HD reads `status`, 4K
   reads `status4k`. A 4K target keeps downloading after the HD copy is
   available.
@@ -54,9 +54,9 @@ and tier:
   route, it forces Seerr's own choice for that rule.
 - The plugin sends only `serverId`. Seerr applies the chosen server's own
   quality profile, root folder and tags, and its override rules still run.
-- Silo request routes can override these fields per rule. A rule that matches
+- Prairie request routes can override these fields per rule. A rule that matches
   older movies, say, can send its HD tier to one Radarr server and its 4K tier
-  to another, without a second Seerr. Silo's rule editor shows all four fields
+  to another, without a second Seerr. Prairie's rule editor shows all four fields
   on every rule: a Movies rule uses only the Radarr fields and a Series rule
   only the Sonarr ones, so leave the others on Server default. The labels say
   which media type each field is for.
@@ -66,7 +66,7 @@ and tier:
   so. Saving the connection checks the picks when Seerr responds; an
   unreachable Seerr does not block saving. Optional server lookups share a
   ten-second budget and return earlier when the caller's deadline is shorter.
-- The plugin's `TestConnection` RPC also checks the picks. Silo's current web
+- The plugin's `TestConnection` RPC also checks the picks. Prairie's current web
   **Test** button loads the server choices instead, so its success message
   does not confirm that the selected ids are valid or Seerr is reachable.
 - An existing request is reused only when its stored server id matches an
@@ -87,14 +87,14 @@ Seerr supplies them on the request's media (`downloadStatus`, or
 the Radarr and Sonarr queues, every minute by default.
 
 - Turn on **Enable Scan** for each Radarr and Sonarr server configured in
-  Seerr. Download Sync polls only those servers, so Silo shows no progress for
+  Seerr. Download Sync polls only those servers, so Prairie shows no progress for
   the others.
 - Seerr reads only the first 10 items of each queue
   ([seerr-team/seerr#3360](https://github.com/seerr-team/seerr/issues/3360)).
   On a busy queue a download can be missing, so progress is best effort.
 - A season pack counts once, although Sonarr lists it under every episode.
 - While any of a request's downloads has no known size yet, the size and bytes
-  left are reported as 0, so Silo shows no percentage rather than an
+  left are reported as 0, so Prairie shows no percentage rather than an
   overstated one.
 - Seerr keeps each download's queue status but not Radarr and Sonarr's import
   state. A finished download shows as importing even when its import needs
@@ -106,16 +106,15 @@ the Radarr and Sonarr queues, every minute by default.
 go build ./... && go test ./...
 ```
 
-## Community maintenance
+## Support
 
-This is an approved community plugin maintained in the
-[`Silo-Community`](https://github.com/Silo-Community) organization. Use
-[GitHub Issues](https://github.com/Silo-Community/silo-plugins-requests-seerr/issues)
+Use
+[GitHub Issues](https://github.com/prairie-server/prairie-plugin-requests-seerr/issues)
 for support and bug reports. Security reports should follow
 [`SECURITY.md`](SECURITY.md).
 
 The plugin consumes the published
-[`silo-plugin-sdk`](https://github.com/Silo-Server/silo-plugin-sdk); CI rejects
+[`prairie-plugin-sdk`](https://github.com/prairie-server/prairie-plugin-sdk); CI rejects
 machine-local SDK replacement directives.
 
 ## Releases
