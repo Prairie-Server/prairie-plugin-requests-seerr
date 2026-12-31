@@ -1,19 +1,19 @@
 {
-  "plugin_id": "silo.requests.seerr",
-  "version": "0.2.4",
+  "plugin_id": "prairie.requests.seerr",
+  "version": "0.2.5",
   "checksum": "__CHECKSUM__",
-  "silo_api_version": "v1",
+  "prairie_api_version": "v1",
   "presentation": {
     "display_name": "Seerr Requests",
-    "summary": "Submit Silo movie and series requests through a Seerr-compatible server.",
-    "description_markdown": "Connects Silo to Seerr, including Jellyseerr and Overseerr-compatible deployments. Seerr continues to manage its own Sonarr and Radarr services while the plugin maps Silo request identities, HD and 4K intent, and request status.",
-    "setup_markdown": "Install the plugin and add a Seerr connection in Silo with its base URL and an API key owned by a Seerr administrator or auto-approve user. Choose whether the connection handles 4K and whether requests should be attributed to the API-key owner or mapped to Silo users by email. Optionally, pick which of Seerr's Radarr and Sonarr servers HD and 4K requests go to; Silo request routes can override that choice per rule.",
+    "summary": "Submit Prairie movie and series requests through a Seerr-compatible server.",
+    "description_markdown": "Connects Prairie to Seerr, including Jellyseerr and Overseerr-compatible deployments. Seerr continues to manage its own Sonarr and Radarr services while the plugin maps Prairie request identities, HD and 4K intent, and request status.",
+    "setup_markdown": "Install the plugin and add a Seerr connection in Prairie with its base URL and an API key owned by a Seerr administrator or auto-approve user. Choose whether the connection handles 4K and whether requests should be attributed to the API-key owner or mapped to Prairie users by email. Optionally, pick which of Seerr's Radarr and Sonarr servers HD and 4K requests go to; Prairie request routes can override that choice per rule.",
     "homepage_url": "https://github.com/seerr-team/seerr",
-    "source_url": "https://github.com/Silo-Community/silo-plugins-requests-seerr",
-    "support_url": "https://github.com/Silo-Community/silo-plugins-requests-seerr/issues",
-    "changelog_url": "https://github.com/Silo-Community/silo-plugins-requests-seerr/releases",
-    "publisher_name": "Silo Community",
-    "publisher_url": "https://github.com/Silo-Community",
+    "source_url": "https://github.com/prairie-server/prairie-plugin-requests-seerr",
+    "support_url": "https://github.com/prairie-server/prairie-plugin-requests-seerr/issues",
+    "changelog_url": "https://github.com/prairie-server/prairie-plugin-requests-seerr/releases",
+    "publisher_name": "Prairie",
+    "publisher_url": "https://github.com/prairie-server",
     "license_spdx": "AGPL-3.0-only"
   },
   "supported_platforms": [
@@ -68,7 +68,7 @@
                 "label": "Attribute requests to",
                 "control": "ADMIN_FORM_CONTROL_SELECT",
                 "default_value": "admin",
-                "description": "Admin user: all requests come from the API-key owner (auto-approved). Map to Silo users: attribute each request to the Seerr user matching the requester's email (created if missing).",
+                "description": "Admin user: all requests come from the API-key owner (auto-approved). Map to Prairie users: attribute each request to the Seerr user matching the requester's email (created if missing).",
                 "options": [
                   {
                     "value": "admin",
@@ -76,7 +76,7 @@
                   },
                   {
                     "value": "mapped",
-                    "label": "Map to Silo users"
+                    "label": "Map to Prairie users"
                   }
                 ]
               },
@@ -100,7 +100,7 @@
                 "label": "Fail the request if the user can't be mapped",
                 "control": "ADMIN_FORM_CONTROL_SWITCH",
                 "default_value": false,
-                "description": "On: a request whose Silo user can't be matched/created on Seerr fails instead of being submitted under the admin.",
+                "description": "On: a request whose Prairie user can't be matched/created on Seerr fails instead of being submitted under the admin.",
                 "show_when": [
                   {
                     "field": "requester_mode",
@@ -116,7 +116,7 @@
                 "control": "ADMIN_FORM_CONTROL_SELECT",
                 "default_value": "default",
                 "dynamic_options": true,
-                "description": "The Seerr Radarr server that HD movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                "description": "The Seerr Radarr server that HD movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Prairie request routes can override this per rule.",
                 "options": [
                   {
                     "value": "default",
@@ -130,7 +130,7 @@
                 "control": "ADMIN_FORM_CONTROL_SELECT",
                 "default_value": "default",
                 "dynamic_options": true,
-                "description": "The Seerr 4K Radarr server that 4K movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                "description": "The Seerr 4K Radarr server that 4K movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Prairie request routes can override this per rule.",
                 "options": [
                   {
                     "value": "default",
@@ -152,7 +152,7 @@
                 "control": "ADMIN_FORM_CONTROL_SELECT",
                 "default_value": "default",
                 "dynamic_options": true,
-                "description": "The Seerr Sonarr server that HD series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                "description": "The Seerr Sonarr server that HD series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Prairie request routes can override this per rule.",
                 "options": [
                   {
                     "value": "default",
@@ -166,7 +166,7 @@
                 "control": "ADMIN_FORM_CONTROL_SELECT",
                 "default_value": "default",
                 "dynamic_options": true,
-                "description": "The Seerr 4K Sonarr server that 4K series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                "description": "The Seerr 4K Sonarr server that 4K series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Prairie request routes can override this per rule.",
                 "options": [
                   {
                     "value": "default",
@@ -197,7 +197,7 @@
               {
                 "key": "servers",
                 "title": "Radarr and Sonarr servers",
-                "description": "Pick which of Seerr's Radarr and Sonarr servers each request goes to. Radarr fields apply to movies and Sonarr fields to series; leave a field on Seerr default to keep Seerr's own choice. In a Silo routing rule, set only the fields for that rule's media type.",
+                "description": "Pick which of Seerr's Radarr and Sonarr servers each request goes to. Radarr fields apply to movies and Sonarr fields to series; leave a field on Seerr default to keep Seerr's own choice. In a Prairie routing rule, set only the fields for that rule's media type.",
                 "collapsible": true,
                 "collapsed_default": true,
                 "field_keys": [

@@ -11,7 +11,7 @@ const (
 // CreateRequestBody is the POST /api/v1/request body. UserID is set when
 // attributing the request to a mapped Seerr user.
 //
-// ServerID is set only when the connection (or a Silo route's override) picks
+// ServerID is set only when the connection (or a Prairie route's override) picks
 // a Radarr/Sonarr server; nil leaves Seerr to use its default server for the
 // tier. It is a pointer because Seerr numbers servers from 0. profileId and
 // rootFolder are not sent: Seerr applies the chosen server's own defaults.
@@ -121,7 +121,7 @@ const (
 )
 
 // MapStatus maps a Seerr request's status and its tier's media status
-// (MediaRequest.MediaStatus) onto Silo's target status vocabulary. Order
+// (MediaRequest.MediaStatus) onto Prairie's target status vocabulary. Order
 // matters: terminal request failures win, then availability, then in-progress,
 // else queued.
 func MapStatus(requestStatus, mediaStatus int) string {

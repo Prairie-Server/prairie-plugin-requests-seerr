@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
+	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/test/bufconn"
@@ -203,7 +203,7 @@ func TestFulfillWithoutServerKeepsSeerrDefault(t *testing.T) {
 }
 
 func TestFulfillRoutedOverrideReachesSeerr(t *testing.T) {
-	// A Silo route sends one tier per call with its overrides merged into the
+	// A Prairie route sends one tier per call with its overrides merged into the
 	// connection config; the plugin only sees the merged key.
 	stub := &multiServerSeerr{}
 	srv := httptest.NewServer(stub.handler())
@@ -329,7 +329,7 @@ func TestListConfigOptionsListsServersPerTier(t *testing.T) {
 	if stub.listCalls["radarr"] != 1 || stub.listCalls["sonarr"] != 1 {
 		t.Fatalf("each kind is listed once: %+v", stub.listCalls)
 	}
-	// Silo's route editor cannot render an option with an empty value.
+	// Prairie's route editor cannot render an option with an empty value.
 	for key, list := range resp.GetOptionsByField() {
 		for _, o := range list.GetOptions() {
 			if o.GetValue() == "" {

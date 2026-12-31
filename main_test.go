@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	publicmanifest "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/manifest"
+	publicmanifest "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/manifest"
 )
 
 func TestEmbeddedManifestLoads(t *testing.T) {
@@ -11,8 +11,8 @@ func TestEmbeddedManifestLoads(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadWithChecksum: %v", err)
 	}
-	if m.GetPluginId() != "silo.requests.seerr" {
-		t.Fatalf("plugin_id: want silo.requests.seerr got %q", m.GetPluginId())
+	if m.GetPluginId() != "prairie.requests.seerr" {
+		t.Fatalf("plugin_id: want prairie.requests.seerr got %q", m.GetPluginId())
 	}
 	caps := m.GetCapabilities()
 	if len(caps) != 1 {
@@ -31,9 +31,9 @@ func TestEmbeddedManifestLoads(t *testing.T) {
 		t.Fatalf("request_router.supports_seasons: want false")
 	}
 
-	// The Radarr/Sonarr server picks are dynamic selects (so Silo's route
+	// The Radarr/Sonarr server picks are dynamic selects (so Prairie's route
 	// editor offers them as per-rule overrides) whose "default" value keeps
-	// Seerr's default server. No option may have an empty value: Silo's
+	// Seerr's default server. No option may have an empty value: Prairie's
 	// route editor cannot render one.
 	fields := map[string]bool{}
 	for _, f := range caps[0].GetConfigSchema()[0].GetAdminForm().GetFields() {
