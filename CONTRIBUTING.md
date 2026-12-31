@@ -62,8 +62,7 @@ The catalog is notified only for a full release, and only when the
 `PRAIRIE_PLUGINS_DISPATCH_TOKEN` organization secret is available here. A prerelease tag (`vX.Y.Z-rc.1`)
 publishes a GitHub prerelease and never notifies the catalog. If a full
 release's notification failed, or was skipped because the secret was missing,
-set the secret and re-run the release run's `Notify the prairie-plugins catalog`
-job.
+set the secret and re-run the release run's `Notify the catalog` job.
 
 1. Open a pull request that sets `version` in `manifest.json` to the new
    version (for example `0.2.5`), and merge it.
